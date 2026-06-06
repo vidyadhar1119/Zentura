@@ -1,0 +1,146 @@
+.page {
+    background: var(--bg);
+    min-height: 100vh;
+    padding: 28px 0 60px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.pageTitle {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+.orderCard {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.orderHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    background: #fafafa;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.orderId {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.orderDate {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.statusBadge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 50px;
+}
+
+.statusBadge.delivered {
+    background: #e8f5e9;
+    color: var(--success);
+}
+
+.statusBadge.shipped {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.statusBadge.processing {
+    background: #fff8e1;
+    color: #f57f17;
+}
+
+.orderItems {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.orderItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.itemEmoji {
+    font-size: 2rem;
+    width: 48px;
+    height: 48px;
+    background: #f9f9f9;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.itemInfo { flex: 1; }
+
+.itemName {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.itemQty {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.itemPrice {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.orderFooter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: #fafafa;
+}
+
+.orderTotal {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.reorderBtn {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: none;
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+    padding: 6px 16px;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: inherit;
+}
+
+.reorderBtn:hover { background: #eef3fd; }

@@ -1,0 +1,241 @@
+/* ── PAGE ── */
+.page {
+    background: var(--bg);
+    min-height: 100vh;
+    padding: 28px 0 56px;
+}
+
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--page-px);
+}
+
+.pageTitle {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 24px;
+}
+
+/* ── GRID ── */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* ── EMPTY STATE ── */
+.emptyWrap {
+    text-align: center;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 380px;
+    margin: 0 auto;
+}
+
+/* handles both icon and emoji in empty state */
+.emptyIcon,
+.emptyEmoji {
+    color: var(--border-dark);
+    font-size: 3rem;
+}
+
+.emptyWrap h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 8px;
+}
+
+.emptyWrap p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.shopBtn {
+    margin-top: 8px;
+    background: var(--accent);
+    color: #fff;
+    padding: 12px 32px;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: background 0.2s, box-shadow 0.2s;
+    display: inline-block;
+}
+
+.shopBtn:hover {
+    background: var(--accent-dark);
+    box-shadow: var(--shadow-violet);
+}
+
+/* ── CARD ── JSX uses: styles.card */
+.card,
+.wishCard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+}
+
+.card:hover,
+.wishCard:hover {
+    border-color: var(--border-dark);
+    box-shadow: var(--shadow-hover);
+}
+
+/* ── IMAGE ── JSX uses: styles.imageArea */
+.imageArea,
+.imageWrap {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: var(--surface-2);
+    overflow: hidden;
+    display: block;
+}
+
+.imageArea img,
+.imageWrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.card:hover .imageArea img,
+.card:hover .imageWrap img {
+    transform: scale(1.04);
+}
+
+/* JSX uses styles.productEmoji (empty span — just hide it) */
+.productEmoji {
+    display: none;
+}
+
+/* ── REMOVE BUTTON (absolute on image) ── */
+.removeBtn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--error);
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-family: var(--font-body);
+    transition: background 0.15s, transform 0.15s;
+    backdrop-filter: blur(4px);
+}
+
+.removeBtn:hover {
+    background: #fff;
+    transform: scale(1.1);
+}
+
+/* ── CARD INFO ── */
+.cardInfo {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+/* JSX uses styles.category */
+.category,
+.cardCategory {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+/* JSX uses styles.name */
+.name,
+.cardName {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+/* JSX uses styles.priceRow */
+.priceRow {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+/* JSX uses styles.price */
+.price,
+.cardPrice {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text);
+}
+
+/* JSX uses styles.original */
+.original {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+/* ── CARD ACTIONS ── JSX uses styles.cardActions */
+.cardActions {
+    display: flex;
+    gap: 8px;
+    padding: 0 14px 14px;
+}
+
+/* JSX uses styles.cartBtn */
+.cartBtn,
+.addBtn {
+    flex: 1;
+    padding: 10px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: background 0.2s;
+    text-align: center;
+}
+
+.cartBtn:hover,
+.addBtn:hover {
+    background: var(--accent-dark);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}

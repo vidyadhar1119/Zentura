@@ -1,0 +1,161 @@
+/* ── GOOGLE FONTS ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+/* ── RESET ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #F7F6F3;
+  color: #111111;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ── DESIGN TOKENS ── */
+:root {
+  /* ── ZENTURA BRAND ── */
+  --primary: #0D0D1A;
+  --primary-light: #161625;
+  --primary-mid: #1E1E35;
+
+  --accent: #7C3AED;
+  --accent-dark: #6D28D9;
+  --accent-light: #EDE9FE;
+  --accent-muted: rgba(124, 58, 237, 0.12);
+
+  /* ── PAGE SURFACES ── */
+  --bg: #F8F7F5;
+  --surface: #FFFFFF;
+  --surface-2: #F9F8F6;
+  --white: #FFFFFF;
+
+  /* ── TEXT ── */
+  --text: #111111;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
+  --muted: #9CA3AF;
+
+  /* ── BORDERS ── */
+  --border: #E5E7EB;
+  --border-dark: #D1D5DB;
+
+  /* ── STATUS ── */
+  --success: #059669;
+  --success-light: #ECFDF5;
+  --error: #DC2626;
+  --error-light: #FEF2F2;
+  --sale: #DC2626;
+
+  /* ── SHADOWS ── */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.12);
+  --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.13);
+  --shadow-violet: 0 4px 20px rgba(124, 58, 237, 0.3);
+
+  /* ── RADIUS ── */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* ── SPACING ── */
+  --max-width: 1280px;
+  --page-px: 24px;
+
+  /* ── TYPOGRAPHY ── */
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Playfair Display', serif;
+
+  /* ── TRANSITIONS ── */
+  --transition: all 0.2s ease;
+  --transition-slow: all 0.35s ease;
+}
+
+
+/* ── UTILITY CLASSES ── */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--page-px);
+}
+
+/* ── SCROLLBAR STYLING ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-dark);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ── SELECTION COLOR ── */
+::selection {
+  background: rgba(124, 58, 237, 0.2);
+  color: #111;
+}
+
+/* ── FOCUS STYLES (accessibility) ── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── LOADING SPINNER ── */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(124, 58, 237, 0.15);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
