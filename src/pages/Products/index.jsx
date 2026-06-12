@@ -5,17 +5,6 @@ import ProductCard from "../../components/ProductCard/ProductCard";
 import supabase from "../../services/supabase";
 import styles from "./Products.module.css";
 
-const CATEGORIES = [
-    { label: 'All', value: 'all' },
-    { label: 'Electronics', value: 'electronics' },
-    { label: 'Clothing', value: 'clothing' },
-    { label: 'Books', value: 'books' },
-    { label: 'Sports', value: 'sports' },
-    { label: 'Beauty', value: 'beauty' },
-    { label: 'Home & Kitchen', value: 'home' },
-    { label: 'Toys', value: 'toys' },
-];
-
 const SORT_OPTIONS = [
     { label: 'Relevance', value: 'relevance' },
     { label: 'Price: Low to High', value: 'price_asc' },
@@ -113,6 +102,16 @@ const Products = () => {
             </div>
         );
     }
+
+    // Automatically find all unique categories and count them
+    const categoryCounts = allProducts.reduce((acc, product) => {
+        const cat = product.category || 'General';
+        acc[cat] = (acc[cat] || 0) + 1;
+        return acc;
+    }, {});
+
+    const uniqueCategories = Object.keys(categoryCounts).sort();
+
     return (
         <div className={styles.page}>
             <div className={styles.breadcrumb}>
@@ -129,23 +128,50 @@ const Products = () => {
                     <div className={styles.filterGroup}>
                         <h3 className={styles.filterTitle}>Categories</h3>
                         <ul className={styles.filterList}>
-                            {CATEGORIES.map((cat) => (
-                                <li key={cat.value}>
+                            <li>
+                                <button
+                                    className={`${styles.filterBtn} ${selectedCategory === 'all' ? styles.activeFilter : ''}`}
+                                    onClick={() => setSelectedCategory('all')}
+                                >
+                                    All
+                                    <span className={styles.filterCount}>{allProducts.length}</span>
+                                </button>
+                            </li>
+                            {uniqueCategories.map(cat => (
+                                <li key={cat}>
                                     <button
-                                        className={`${styles.filterBtn} ${selectedCategory === cat.value ? styles.activeFilter : ''}`}
-                                        onClick={() => setSelectedCategory(cat.value)}
+                                        className={`${styles.filterBtn} ${selectedCategory === cat ? styles.activeFilter : ''}`}
+                                        onClick={() => setSelectedCategory(cat)}
                                     >
-                                        {cat.label}
-                                        <span className={styles.filterCount}>
-                                            {cat.value === 'all'
-                                                ? allProducts.length
-                                                : allProducts.filter(p => p.category === cat.value).length}
-                                        </span>
+                                        <span style={{ textTransform: 'capitalize' }}>{cat.toLowerCase()}</span>
+                                        <span className={styles.filterCount}>{categoryCounts[cat]}</span>
                                     </button>
                                 </li>
                             ))}
                         </ul>
                     </div>
+
+                    <div className={styles.categoriesList}>
+                        <button
+                            className={`${styles.catBtn} ${selectedCategory === 'all' ? styles.activeCat : ''}`}
+                            onClick={() => setSelectedCategory('all')}
+                        >
+                            <span>All Products</span>
+                            <span className={styles.countBadge}>{allProducts.length}</span>
+                        </button>
+
+                        {uniqueCategories.map(cat => (
+                            <button
+                                key={cat}
+                                className={`${styles.catBtn} ${selectedCategory === cat ? styles.activeCat : ''}`}
+                                onClick={() => setSelectedCategory(cat)}
+                            >
+                                <span style={{ textTransform: 'capitalize' }}>{cat.toLowerCase()}</span>
+                                <span className={styles.countBadge}>{categoryCounts[cat]}</span>
+                            </button>
+                        ))}
+                    </div>
+
                     <div className={styles.filterGroup}>
                         <h3 className={styles.filterTitle}>
                             Max Price: ₹{maxPrice.toLocaleString()}

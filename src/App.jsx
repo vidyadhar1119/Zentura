@@ -14,6 +14,7 @@ import OrderHistory from './pages/OrderHistory';
 import OrderSuccess from './pages/OrderSuccess';
 import Admin from './pages/Admin';
 import ProtectedRoute from './components/ProtectedRoute';
+import AdminRoute from "./components/AdminRoute";
 
 function App() {
   return (
@@ -32,21 +33,20 @@ function App() {
           <Route path="/account" element={<Account />} />
           <Route path="/account/orders" element={<OrderHistory />} />
           <Route path="/order-success" element={<OrderSuccess />} />
-          <Route path="/admin" element={<Admin />} />
           <Route path="/account" element={
-              <ProtectedRoute><Account /></ProtectedRoute>
+            <ProtectedRoute><Account /></ProtectedRoute>
           } />
           <Route path="/account/orders" element={
-              <ProtectedRoute><OrderHistory /></ProtectedRoute>
+            <ProtectedRoute><OrderHistory /></ProtectedRoute>
           } />
           <Route path="/checkout" element={
-              <ProtectedRoute><Checkout /></ProtectedRoute>
+            <ProtectedRoute><Checkout /></ProtectedRoute>
           } />
           <Route path="/wishlist" element={
-              <ProtectedRoute><Wishlist /></ProtectedRoute>
+            <ProtectedRoute><Wishlist /></ProtectedRoute>
           } />
           <Route path="/admin" element={
-              <ProtectedRoute><Admin /></ProtectedRoute>
+            <AdminRoute><Admin /></AdminRoute>
           } />
         </Routes>
       </main>

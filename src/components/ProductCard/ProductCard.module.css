@@ -29,6 +29,9 @@
   height: 100%;
   object-fit: cover;
   transition: transform 0.4s ease;
+  background-color: var(--surface-2);
+  color: transparent;
+
 }
 
 .card:hover .image {

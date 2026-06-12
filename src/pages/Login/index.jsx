@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import supabase from "../../services/supabase";
 import styles from "./Login.module.css";
 
 const Login = () => {
@@ -11,6 +12,11 @@ const Login = () => {
     const [errors, setErrors] = useState({});
     const [loading, setLoading] = useState(false);
     const [serverError, setServerError] = useState('');
+
+    const [forgotMode, setForgotMode] = useState(false);
+    const [forgotEmail, setForgotEmail] = useState('');
+    const [forgotSent, setForgotSent] = useState(false);
+    const [forgotLoading, setForgotLoading] = useState(false);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -44,6 +50,27 @@ const Login = () => {
             setServerError(error.message);
         } else {
             navigate('/account');
+        }
+    };
+
+    const handleForgotPassword = async (e) => {
+        e.preventDefault();
+        if (!forgotEmail.trim()) {
+            setServerError('Please enter your email address');
+            return;
+        }
+        setForgotLoading(true);
+        setServerError('');
+
+        const { error } = await supabase.auth.resetPasswordForEmail(forgotEmail, {
+            redirectTo: `${window.location.origin}/reset-password`,
+        });
+
+        setForgotLoading(false);
+        if (error) {
+            setServerError(error.message);
+        } else {
+            setForgotSent(true);
         }
     };
 
@@ -87,7 +114,13 @@ const Login = () => {
                         {errors.password && <p className={styles.errorMsg}>{errors.password}</p>}
                     </div>
 
-                    <Link to="#" className={styles.forgotLink}>Forgot password?</Link>
+                    <button
+                        type="button"
+                        className={styles.forgotLink}
+                        onClick={() => { setForgotMode(true); setServerError(''); }}
+                    >
+                        Forgot password?
+                    </button>
 
                     <button type="submit" className={styles.submitBtn} disabled={loading}>
                         {loading ? 'Signing in...' : 'Sign In'}
@@ -98,8 +131,118 @@ const Login = () => {
                 <p className={styles.switchLink}>
                     New to Zentura? <Link to="/register">Create account</Link>
                 </p>
+
+                {/* Forgot Password Modal */}
+                {forgotMode && (
+                    <div style={{
+                        position: 'fixed', inset: 0,
+                        background: 'rgba(0,0,0,0.5)',
+                        backdropFilter: 'blur(4px)',
+                        zIndex: 999,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        padding: '20px'
+                    }}>
+                        <div style={{
+                            background: 'var(--surface)',
+                            border: '1px solid var(--border)',
+                            borderRadius: 'var(--radius-md)',
+                            padding: '32px',
+                            width: '100%',
+                            maxWidth: '400px',
+                            boxShadow: 'var(--shadow-lg)'
+                        }}>
+                            {forgotSent ? (
+                                <>
+                                    <div style={{ fontSize: '2rem', marginBottom: '12px', color: 'var(--success)' }}>✓</div>
+                                    <h2 style={{ color: 'var(--text)', marginBottom: '10px', fontSize: '1.1rem' }}>
+                                        Reset link sent!
+                                    </h2>
+                                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginBottom: '20px' }}>
+                                        Check your inbox for <strong>{forgotEmail}</strong>. Click the link in the email to reset your password.
+                                    </p>
+                                    <p style={{ color: 'var(--text-muted)', fontSize: '0.78rem', marginBottom: '20px' }}>
+                                        Don't see it? Check your spam folder.
+                                    </p>
+                                    <button
+                                        onClick={() => { setForgotMode(false); setForgotSent(false); setForgotEmail(''); }}
+                                        style={{
+                                            width: '100%', padding: '11px',
+                                            background: 'var(--accent)', color: '#fff',
+                                            border: 'none', borderRadius: 'var(--radius-sm)',
+                                            fontWeight: 700, cursor: 'pointer', fontSize: '0.9rem'
+                                        }}
+                                    >
+                                        Back to Sign In
+                                    </button>
+                                </>
+                            ) : (
+                                <>
+                                    <h2 style={{ color: 'var(--text)', marginBottom: '8px', fontSize: '1.1rem' }}>
+                                        Reset Password
+                                    </h2>
+                                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginBottom: '20px' }}>
+                                        Enter your email and we'll send you a reset link.
+                                    </p>
+
+                                    {serverError && (
+                                        <p style={{ color: 'var(--error)', fontSize: '0.82rem', marginBottom: '12px' }}>
+                                            {serverError}
+                                        </p>
+                                    )}
+
+                                    <form onSubmit={handleForgotPassword}>
+                                        <input
+                                            type="email"
+                                            placeholder="you@example.com"
+                                            value={forgotEmail}
+                                            onChange={e => setForgotEmail(e.target.value)}
+                                            style={{
+                                                width: '100%', padding: '11px 14px',
+                                                border: '1px solid var(--border)',
+                                                borderRadius: 'var(--radius-sm)',
+                                                fontSize: '0.9rem', fontFamily: 'var(--font-body)',
+                                                color: 'var(--text)', background: 'var(--surface)',
+                                                outline: 'none', marginBottom: '14px',
+                                                boxSizing: 'border-box'
+                                            }}
+                                        />
+                                        <div style={{ display: 'flex', gap: '10px' }}>
+                                            <button
+                                                type="button"
+                                                onClick={() => { setForgotMode(false); setServerError(''); }}
+                                                style={{
+                                                    flex: 1, padding: '11px',
+                                                    background: 'none', border: '1px solid var(--border)',
+                                                    borderRadius: 'var(--radius-sm)',
+                                                    color: 'var(--text-secondary)', cursor: 'pointer',
+                                                    fontSize: '0.88rem'
+                                                }}
+                                            >
+                                                Cancel
+                                            </button>
+                                            <button
+                                                type="submit"
+                                                disabled={forgotLoading}
+                                                style={{
+                                                    flex: 1, padding: '11px',
+                                                    background: 'var(--accent)', color: '#fff',
+                                                    border: 'none', borderRadius: 'var(--radius-sm)',
+                                                    fontWeight: 700, cursor: 'pointer',
+                                                    fontSize: '0.88rem', opacity: forgotLoading ? 0.7 : 1
+                                                }}
+                                            >
+                                                {forgotLoading ? 'Sending...' : 'Send Link'}
+                                            </button>
+                                        </div>
+                                    </form>
+                                </>
+                            )}
+                        </div>
+                    </div>
+                )}
             </div>
         </div>
+
     );
 };
 
